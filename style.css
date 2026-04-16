@@ -1,0 +1,413 @@
+/*
+   Style.css - Dark Green Theme (Clean & Simple)
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --primary:       #2e7d52;
+    --primary-light: #3a9d66;
+    --primary-dark:  #1e5c3a;
+
+    --bg:            #0f1a14;
+    --bg-card:       #162119;
+    --bg-input:      #0f1a14;
+    --bg-row:        #1a2920;
+
+    --border:        #2a3d30;
+    --border-focus:  #3a7a52;
+
+    --text:          #d4e8da;
+    --text-muted:    #7a9e87;
+    --text-label:    #9dbfab;
+
+    --success-bg:    #0d2118;
+    --success-border:#2e7d52;
+    --success-text:  #4ade80;
+
+    --warning-bg:    #1c0d0d;
+    --warning-border:#5c2a2a;
+    --warning-text:  #f87171;
+
+    --error-bg:      #180d0d;
+    --error-border:  #7f1d1d;
+    --error-text:    #f87171;
+
+    --radius:        10px;
+    --radius-sm:     6px;
+}
+
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    line-height: 1.6;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Canvas Partikel */
+#particles-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+
+/* ==============================
+   CONTAINER
+   ============================== */
+.container {
+    width: 100%;
+    max-width: 480px;
+    padding: 24px 20px;
+    position: relative;
+    z-index: 1;
+}
+
+/* ==============================
+   HEADER
+   ============================== */
+.header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.header-icon {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 1rem auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.header-icon svg {
+    width: 28px;
+    height: 28px;
+    color: var(--primary-light);
+}
+
+.header h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.3rem;
+}
+
+.header h1 span {
+    color: var(--primary-light);
+}
+
+.header p {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    font-weight: 400;
+}
+
+.header p .highlight-text {
+    color: var(--primary-light);
+    font-weight: 500;
+}
+
+/* ==============================
+   CARD
+   ============================== */
+.card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 2rem;
+}
+
+/* ==============================
+   SECTION LABEL
+   ============================== */
+.section-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 1.2rem;
+}
+
+/* ==============================
+   INPUT GROUP
+   ============================== */
+.input-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.input-group label {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--text-label);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.input-group label svg {
+    width: 14px;
+    height: 14px;
+    color: var(--primary-light);
+    flex-shrink: 0;
+}
+
+.input-group input[type="number"] {
+    width: 100%;
+    padding: 0.65rem 0.85rem;
+    background-color: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 1rem;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 500;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s;
+    -moz-appearance: textfield;
+}
+
+.input-group input::-webkit-inner-spin-button,
+.input-group input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+}
+
+.input-group input::placeholder {
+    color: var(--text-muted);
+    font-weight: 400;
+}
+
+.input-group input:focus {
+    border-color: var(--border-focus);
+}
+
+/* ==============================
+   DIVIDER
+   ============================== */
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0.8rem 0 1.2rem;
+}
+
+.divider-line {
+    flex: 1;
+    height: 1px;
+    background-color: var(--border);
+}
+
+.divider-text {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+}
+
+/* ==============================
+   BUTTON
+   ============================== */
+.btn-submit {
+    width: 100%;
+    background-color: var(--primary);
+    color: #fff;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: background-color 0.2s;
+}
+
+.btn-submit svg {
+    width: 16px;
+    height: 16px;
+}
+
+.btn-submit:hover {
+    background-color: var(--primary-light);
+}
+
+.btn-submit:active {
+    background-color: var(--primary-dark);
+}
+
+/* ==============================
+   RESULT BOX
+   ============================== */
+.result-box {
+    margin-top: 1.5rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    animation: fadeUp 0.35s ease both;
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.result-header {
+    padding: 0.7rem 1.2rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    background-color: var(--bg-row);
+    border-bottom: 1px solid var(--border);
+}
+
+.result-details {
+    padding: 1rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.result-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.88rem;
+}
+
+.result-item .label {
+    color: var(--text-muted);
+}
+
+.result-item .value {
+    font-weight: 600;
+    color: var(--text);
+}
+
+.result-item.highlight {
+    margin-top: 0.4rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border);
+}
+
+.result-item.highlight .label {
+    color: var(--text-label);
+    font-weight: 500;
+}
+
+.result-item.highlight .value {
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+/* Status */
+.status-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.75rem 1.2rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.status-bar svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+/* Result States */
+.result-box.success .result-header {
+    background-color: var(--success-bg);
+    color: var(--primary-light);
+    border-bottom-color: var(--success-border);
+}
+.result-box.success .status-bar {
+    background-color: var(--success-bg);
+    color: var(--success-text);
+    border-top-color: var(--success-border);
+}
+.result-box.success {
+    border-color: var(--success-border);
+}
+.result-box.success .result-item.highlight .value {
+    color: var(--success-text);
+}
+
+.result-box.warning .result-header {
+    background-color: var(--warning-bg);
+    color: var(--primary-light);
+    border-bottom-color: var(--warning-border);
+}
+.result-box.warning .status-bar {
+    background-color: var(--warning-bg);
+    color: var(--warning-text);
+    border-top-color: var(--warning-border);
+}
+.result-box.warning {
+    border-color: var(--warning-border);
+}
+.result-box.warning .result-item.highlight .value {
+    color: var(--warning-text);
+}
+
+.result-box.error .result-header {
+    background-color: var(--error-bg);
+    color: var(--primary-light);
+    border-bottom-color: var(--error-border);
+}
+.result-box.error .status-bar {
+    background-color: var(--error-bg);
+    color: var(--error-text);
+    border-top-color: var(--error-border);
+}
+.result-box.error {
+    border-color: var(--error-border);
+}
+.result-box.error .result-item.highlight .value {
+    color: var(--error-text);
+}
+
+/* ==============================
+   FOOTER
+   ============================== */
+footer {
+    text-align: center;
+    margin-top: 1.5rem;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+}
